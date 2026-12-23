@@ -3,7 +3,7 @@
  * dialogs are on screen before they are asked for.
  *
  * The counts are hard-coded because the fixture data is: `generate_testdata.ts`
- * always produces the same seven groups, with osm-vector the only one carrying older
+ * always produces the same eight groups, with osm-vector the only one carrying older
  * versions.
  */
 import { test, expect, rowFor } from './fixtures.js';
@@ -13,6 +13,7 @@ const GROUPS = [
 	{ slug: 'satellite-raster', tileType: 'raster' },
 	{ slug: 'elevation-raster', tileType: 'raster' },
 	{ slug: 'hillshade-raster', tileType: 'raster' },
+	{ slug: 'contour-vector', tileType: 'vector' },
 	{ slug: 'landcover-vector', tileType: 'vector' },
 	{ slug: 'hillshade-vector', tileType: 'vector' },
 	{ slug: 'bathymetry-vector', tileType: 'vector' },

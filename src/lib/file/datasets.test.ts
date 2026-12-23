@@ -43,6 +43,7 @@ describe('DATASETS', () => {
 			'satellite-raster',
 			'elevation-raster',
 			'hillshade-raster',
+			'contour-vector',
 			'landcover-vector',
 			'hillshade-vector',
 			'bathymetry-vector',

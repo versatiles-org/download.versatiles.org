@@ -60,6 +60,14 @@ export const DATASETS: Readonly<Record<string, Dataset>> = {
 		order: 25,
 		tileType: 'raster',
 	},
+	'contour-vector': {
+		title: 'Contour Lines (Beta)',
+		desc: [
+			'Global contour lines for zoom levels 4–13, computed from the elevation data as vector tiles in one layer, contours, with heights in metres. Draw them over a basemap as line and symbol layers; see <a href="https://github.com/versatiles-org/elevation#contour-lines">how to use them</a>.',
+			'© <a href="https://mapterhorn.com/attribution">Mapterhorn</a>',
+		],
+		order: 27,
+	},
 	'landcover-vector': {
 		title: 'Landcover (Beta)',
 		desc: [

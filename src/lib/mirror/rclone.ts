@@ -68,6 +68,16 @@ export function runRclone(
 }
 
 /**
+ * How a long transfer reports its progress. `--progress` redraws one line, which
+ * only works in a terminal: written to a log, that line has no end until the
+ * transfer is over, so GitHub Actions shows nothing for hours. There, rclone
+ * logs a line with the current speed every `RCLONE_STATS` (default: 1 minute).
+ */
+function progressArgs(): string[] {
+	return process.stdout.isTTY ? ['--progress'] : ['--stats-one-line', '--stats-log-level', 'NOTICE'];
+}
+
+/**
  * Uploads generated content to an R2 object via `rclone rcat`, setting the given
  * Content-Type. `url` is the object's path/key (with or without a leading slash).
  *
@@ -128,7 +138,7 @@ export function uploadDir(localDir: string, destPrefix = '', exclude: string[] =
 	const dest = destPrefix ? r2Dest(cfg, destPrefix) : `${cfg.r2Remote}:${cfg.bucket}`;
 	console.log(`Uploading ${localDir} -> ${dest} ...`);
 	const excludeArgs = exclude.flatMap((pattern) => ['--exclude', pattern]);
-	const result = runRclone(['copy', ...excludeArgs, localDir, dest, '--progress'], { inherit: true });
+	const result = runRclone(['copy', ...excludeArgs, localDir, dest, ...progressArgs()], { inherit: true });
 	if (result.status !== 0) {
 		throw new Error(`rclone failed to upload ${localDir} (exit ${result.status})`);
 	}
@@ -223,7 +233,7 @@ export function uploadDataFile(file: FileRef): void {
 	const result = runRclone(
 		[
 			'copyto',
-			'--progress',
+			...progressArgs(),
 			'--retries',
 			'3',
 			'--metadata',
@@ -258,7 +268,7 @@ export function copyDataFile(from: FileRef, to: FileRef): void {
 
 	console.log(` - Copying ${fromKey} -> ${toKey} within R2 (${to.sizeString})`);
 	const result = runRclone(
-		['copyto', '--progress', '--retries', '3', '--metadata', r2Dest(cfg, fromKey), r2Dest(cfg, toKey)],
+		['copyto', ...progressArgs(), '--retries', '3', '--metadata', r2Dest(cfg, fromKey), r2Dest(cfg, toKey)],
 		{ inherit: true },
 	);
 	if (result.status !== 0) {

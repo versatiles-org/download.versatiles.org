@@ -34,6 +34,7 @@ function copytoArgs(): string[] | undefined {
 
 const ENV_KEYS = ['RCLONE_SFTP_REMOTE', 'RCLONE_R2_REMOTE', 'R2_BUCKET'] as const;
 const saved: Record<string, string | undefined> = {};
+const { isTTY } = process.stdout;
 
 beforeEach(() => {
 	vi.clearAllMocks();
@@ -41,9 +42,11 @@ beforeEach(() => {
 	process.env['RCLONE_SFTP_REMOTE'] = 'hetzner';
 	process.env['RCLONE_R2_REMOTE'] = 'r2';
 	process.env['R2_BUCKET'] = 'downloads';
+	process.stdout.isTTY = false;
 });
 
 afterEach(() => {
+	process.stdout.isTTY = isTTY;
 	for (const k of ENV_KEYS) {
 		if (saved[k] === undefined) delete process.env[k];
 		else process.env[k] = saved[k];
@@ -81,6 +84,20 @@ describe('uploadDataFile', () => {
 	it('throws when the upload fails', () => {
 		rcloneReturns(null, 1);
 		expect(() => uploadDataFile(file())).toThrow(/rclone failed to upload osm-vector\/osm-vector.20240701.versatiles/);
+	});
+
+	it('logs the speed line by line, unless a terminal can redraw one line', () => {
+		rcloneReturns({ Size: 2 ** 30, Metadata: { md5: 'new' } });
+
+		uploadDataFile(file());
+		expect(copytoArgs()).toEqual(expect.arrayContaining(['--stats-one-line', '--stats-log-level', 'NOTICE']));
+		expect(copytoArgs()).not.toContain('--progress');
+
+		cp.spawnSync.mockClear();
+		process.stdout.isTTY = true;
+		uploadDataFile(file());
+		expect(copytoArgs()).toContain('--progress');
+		expect(copytoArgs()).not.toContain('--stats-log-level');
 	});
 
 	it('throws when the object cannot be read back', () => {
@@ -259,7 +276,9 @@ describe('uploadDir', () => {
 			'/version.json',
 			'/repo/build/_app',
 			'r2:downloads/_app',
-			'--progress',
+			'--stats-one-line',
+			'--stats-log-level',
+			'NOTICE',
 		]);
 	});
 

@@ -41,28 +41,28 @@
   "license": "MIT",
   "private": true,
   "dependencies": {
-    "@sveltejs/adapter-static": "^4.0.1",
-    "@sveltejs/kit": "^3.4.1",
+    "@sveltejs/adapter-static": "^4.0.2",
+    "@sveltejs/kit": "^3.7.0",
     "@versatiles/container": "^2.1.2",
     "@versatiles/svelte": "^4.0.4",
-    "sass": "^1.108.2",
-    "svelte": "^5.60.0",
-    "tsx": "^4.23.15",
+    "sass": "^1.109.0",
+    "svelte": "^5.63.0",
+    "tsx": "^4.23.16",
     "typescript": "^6.0.3",
-    "vite": "^8.4.1",
+    "vite": "^8.4.6",
     "vitest": "^5.1.2"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.2",
-    "@types/node": "^26.6.11",
-    "@typescript-eslint/eslint-plugin": "^8.74.0",
-    "@typescript-eslint/parser": "^8.74.0",
-    "@versatiles/release-tool": "^2.23.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "^26.6.12",
+    "@typescript-eslint/eslint-plugin": "^8.77.0",
+    "@typescript-eslint/parser": "^8.77.0",
+    "@versatiles/release-tool": "^2.24.0",
     "@vitest/coverage-v8": "^5.1.2",
-    "eslint": "^10.16.0",
+    "eslint": "^10.17.0",
     "npm-check-updates": "^23.1.1",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.3",
     "prettier-plugin-svelte": "^4.2.0",
-    "svelte-check": "^4.7.9"
+    "svelte-check": "^4.8.2"
   }
 }

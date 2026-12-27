@@ -207,7 +207,7 @@
 				<section class="area">
 					<span class="label">Select an area:</span>
 					<div class="segmented">
-						<label class:active={area === 'planet'}>
+						<label class={{ active: area === 'planet' }}>
 							<input
 								type="radio"
 								name="{uid}-area"
@@ -217,7 +217,7 @@
 							/>
 							whole planet
 						</label>
-						<label class:active={area === 'bbox'}>
+						<label class={{ active: area === 'bbox' }}>
 							<input
 								type="radio"
 								name="{uid}-area"
@@ -247,7 +247,7 @@
 					<span class="label">Select a format:</span>
 					<div class="segmented">
 						{#each formats as f}
-							<label class:active={format === f}>
+							<label class={{ active: format === f }}>
 								<input type="radio" name="{uid}-format" value={f} bind:group={format} />
 								.{f}
 							</label>
@@ -257,11 +257,11 @@
 					<div class="toggle-tool">
 						<span class="label">Select a tool:</span>
 						<div class="segmented">
-							<label class:active={tool === 'versatiles'}>
+							<label class={{ active: tool === 'versatiles' }}>
 								<input type="radio" name="{uid}-tool" value="versatiles" bind:group={tool} />
 								versatiles binary
 							</label>
-							<label class:active={tool === 'docker'}>
+							<label class={{ active: tool === 'docker' }}>
 								<input type="radio" name="{uid}-tool" value="docker" bind:group={tool} />
 								via docker
 							</label>

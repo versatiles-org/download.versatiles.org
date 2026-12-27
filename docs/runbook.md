@@ -80,8 +80,12 @@ holds for a release above the size limit, until it has been uploaded from a serv
    the slug: the part of the file name before the first dot.
 2. Run `npm run check`, commit and push.
 3. [Publish its first release](#publishing-a-new-release).
+4. Optionally add a preview: an entry with a style and a start view in
+   [`src/lib/preview/previews.ts`](../src/lib/preview/previews.ts). Then run
+   `npm run build:thumbnails -- <slug>`, which reads the published file, and commit the
+   entry together with the image.
 
-Do it in this order. A file whose dataset is not in the table yet stops every update.
+Do steps 1–3 in this order. A file whose dataset is not in the table yet stops every update.
 
 ## Renaming a dataset
 

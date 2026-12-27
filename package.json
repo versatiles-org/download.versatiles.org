@@ -8,6 +8,7 @@
   },
   "scripts": {
     "build:site": "npm run prebuild:site && vite build",
+    "build:thumbnails": "tsx src/render_thumbnails.ts",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm run test && npm run test:e2e && cd worker && npm run check",
     "dev": "tsx src/generate_testdata.ts && vite dev",
     "doc": "npm run doc-graph",
@@ -43,7 +44,8 @@
   "dependencies": {
     "@sveltejs/adapter-static": "^4.0.2",
     "@sveltejs/kit": "^3.7.0",
-    "@versatiles/container": "^2.1.2",
+    "@versatiles/container": "^2.4.0",
+    "@versatiles/style": "^9.2.0",
     "@versatiles/svelte": "^4.0.4",
     "sass": "^1.109.0",
     "svelte": "^5.63.0",

@@ -255,6 +255,7 @@ After a deploy / cutover, confirm:
 - **`npm run once`**: Runs the updater once (`run_once.ts`); add `-- --dry-run` to only print the plan.
 - **`npm run dev`**: Generates sample data and starts the SvelteKit dev server.
 - **`npm run build:site`**: Prerenders the static site to `build/` (`vite build`).
+- **`npm run build:thumbnails`**: Renders the dataset thumbnails from the published files, after a preview in [`previews.ts`](src/lib/preview/previews.ts) was added or changed. Commit the images.
 - **`npm run check`**: Runs everything CI does: format check, lint, typecheck, unit tests, browser tests and the worker typecheck.
 - **`npm run lint`** / **`npm run format`**: ESLint / Prettier.
 - **`npm run typecheck`**: `svelte-check` + `tsc`.
@@ -336,6 +337,7 @@ npm run build:site && npm run preview:site
 - **`src/lib/config.ts`**, **`preflight.ts`**, **`lock.ts`** — configuration from the environment, connection checks, and the lock file.
 - **`src/lib/source/`** — SSH helpers and the scan of the Storage Box (`ssh.ts`, `scan.ts`).
 - **`src/lib/file/`** — the dataset table (`datasets.ts`), the domain types `FileRef`, `FileGroup`, `FileResponse`, and the hash/sidecar handling (`hashes.ts`).
+- **`src/lib/preview/`** — style and start view of each dataset's preview (`previews.ts`), the thumbnail and map on the page (`MapPreview.svelte`), and the thumbnails rendered from them by **`src/render_thumbnails.ts`**.
 - **`src/lib/mirror/`** — `plan.ts` decides what happens to each file, `execute.ts` carries it out dataset by dataset, `rclone.ts` wraps the single rclone operations.
 - **`src/lib/size_index/`** — builds the size index of a container (`build.ts`), keeps the indices on R2 current (`sync.ts`), and estimates download sizes in the browser (`estimate.ts`).
 - **`src/lib/site/`** — writes `data/fileGroups.json`, runs `vite build`, uploads the site, the checksum files and the url lists.
@@ -367,91 +369,109 @@ subgraph 3["file"]
 5["datasets.ts"]
 6["file_ref.ts"]
 7["file_response.ts"]
-F["hashes.ts"]
+F["catalog.ts"]
+K["hashes.ts"]
 end
 8["ConvertHelper.svelte"]
 9["command.ts"]
 subgraph A["size_index"]
 B["estimate.ts"]
-M["sync.ts"]
-O["build.ts"]
-U["types.ts"]
+G["sync.ts"]
+J["build.ts"]
+Z["types.ts"]
 end
 C["config.ts"]
 D["data.ts"]
 E["feed.ts"]
-subgraph G["source"]
-H["scan.ts"]
-I["ssh.ts"]
+subgraph H["mirror"]
+I["rclone.ts"]
+P["execute.ts"]
+Q["plan.ts"]
 end
-J["lock.ts"]
-subgraph K["mirror"]
-L["execute.ts"]
-N["rclone.ts"]
-P["plan.ts"]
+subgraph L["source"]
+M["scan.ts"]
+N["ssh.ts"]
 end
-Q["preflight.ts"]
-R["run.ts"]
-subgraph S["site"]
-T["site.ts"]
+O["lock.ts"]
+R["preflight.ts"]
+subgraph S["preview"]
+T["MapPreview.svelte"]
+U["previews.ts"]
+V["thumbnails.ts"]
 end
-end
-subgraph V["routes"]
-W["+layout.server.ts"]
-X["+layout.svelte"]
-Y["+page.server.ts"]
-Z["+page.svelte"]
-subgraph 10["feed-[slug].xml"]
-11["+server.ts"]
+W["run.ts"]
+subgraph X["site"]
+Y["site.ts"]
 end
 end
-12["run_once.ts"]
+10["render_thumbnails.ts"]
+subgraph 11["routes"]
+12["+layout.server.ts"]
+13["+layout.svelte"]
+14["+page.server.ts"]
+15["+page.svelte"]
+subgraph 16["[slug]"]
+subgraph 17["feed.xml"]
+18["+server.ts"]
+end
+end
+end
+19["run_once.ts"]
 end
 1-->4
 1-->6
 4-->5
 4-->6
 4-->7
+6-->5
 6-->7
 8-->9
 8-->B
-F-->H
-F-->I
-H-->C
-H-->6
-H-->I
+F-->G
+F-->7
+G-->I
+G-->J
 I-->C
-L-->M
-L-->P
-L-->N
+I-->6
+K-->M
+K-->N
+M-->C
+M-->6
 M-->N
-M-->O
 N-->C
-N-->6
-P-->6
-Q-->N
-Q-->I
-R-->C
-R-->5
-R-->4
-R-->F
-R-->J
-R-->L
-R-->P
+P-->G
+P-->Q
+P-->I
+Q-->5
+Q-->6
+R-->I
 R-->N
-R-->Q
-R-->T
-R-->M
-R-->H
-T-->N
-Y-->D
-Z-->8
-11-->D
-11-->E
-12-->P
-12-->R
+T-->U
+W-->C
+W-->5
+W-->4
+W-->K
+W-->O
+W-->P
+W-->Q
+W-->I
+W-->R
+W-->Y
+W-->G
+W-->M
+Y-->F
+Y-->I
+10-->U
+14-->D
+15-->8
+15-->T
+15-->V
+18-->D
+18-->E
+19-->Q
+19-->W
 
-class 0,2,3,A,G,K,S,V,10 subgraphs;
+class 0,2,3,A,H,L,S,X,11,16,17 subgraphs;
 classDef subgraphs fill-opacity:0.1, fill:#888, color:#888, stroke:#888;
 ```
 

@@ -1,8 +1,19 @@
 <script lang="ts">
 	import type { PageData } from './$types.js';
 	import ConvertHelper from '#lib/ConvertHelper.svelte';
+	import MapPreview from '#lib/preview/MapPreview.svelte';
+	import { thumbnailOf } from '#lib/preview/thumbnails.js';
 
 	let { data }: { data: PageData } = $props();
+
+	const groups = $derived(
+		data.fileGroups.map((group) => ({
+			...group,
+			thumbnail: thumbnailOf(group.slug),
+			// The newest dated file, if there is one: it is never replaced, unlike the latest file
+			previewFile: group.olderFiles[0] ?? group.latestFile,
+		})),
+	);
 </script>
 
 <svelte:head>
@@ -57,20 +68,25 @@
 			</p>
 		</header>
 
-		{#each data.fileGroups as group}
+		{#each groups as group}
 			<h2 id={group.slug}>
 				<a href="#{group.slug}" class="anchor">#</a>{group.title}
 				<span class="tile-type {group.tileType}">{group.tileType}</span>
 			</h2>
-			<div class="small group-desc">
-				{@html group.desc.join('<br>')}
-				<p class="group-links small">
-					<!-- rel="external": served straight from R2 (via the Worker) in
-					     production, so no SvelteKit route exists. Tells the prerender
-					     crawler not to follow them and emit spurious 404 logs. -->
-					<a rel="external" href="/{group.slug}/urllist.tsv">URL list</a>
-					<a href="/{group.slug}/feed.xml">RSS</a>
-				</p>
+			<div class={['group-desc', { 'with-preview': group.thumbnail }]}>
+				{#if group.thumbnail && group.previewFile}
+					<MapPreview slug={group.slug} title={group.title} file={group.previewFile} thumbnail={group.thumbnail} />
+				{/if}
+				<div class="small desc-text">
+					{@html group.desc.join('<br>')}
+					<p class="group-links small">
+						<!-- rel="external": served straight from R2 (via the Worker) in
+						     production, so no SvelteKit route exists. Tells the prerender
+						     crawler not to follow them and emit spurious 404 logs. -->
+						<a rel="external" href="/{group.slug}/urllist.tsv">URL list</a>
+						<a href="/{group.slug}/feed.xml">RSS</a>
+					</p>
+				</div>
 			</div>
 
 			{#if group.latestFile}
@@ -156,8 +172,39 @@
 
 	/* Description links come from {@html}, so they need :global. Underlined because
 	   the dimmed description makes their colour alone indistinguishable from the text. */
-	.group-desc > :global(a) {
+	.desc-text > :global(a) {
 		text-decoration: underline;
+	}
+
+	.with-preview {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 1.2em;
+
+		.desc-text {
+			flex: 0 1 26rem;
+			text-align: left;
+		}
+
+		.group-links {
+			justify-content: flex-start;
+		}
+	}
+
+	@media (max-width: 40rem) {
+		.with-preview {
+			flex-direction: column;
+
+			.desc-text {
+				flex: none;
+				text-align: center;
+			}
+
+			.group-links {
+				justify-content: center;
+			}
+		}
 	}
 
 	.group-desc,

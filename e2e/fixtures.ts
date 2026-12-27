@@ -26,7 +26,7 @@ export const FIXTURE_ZOOM_CEILING = 6;
 export const DEFAULT_MAX_ZOOM = 14;
 
 /** A 1x1 transparent PNG, for the favicons. */
-const BLANK_PNG = Buffer.from(
+export const BLANK_PNG = Buffer.from(
 	'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
 	'base64',
 );

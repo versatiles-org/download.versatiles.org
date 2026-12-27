@@ -76,7 +76,8 @@ test('says so when the file can’t be read', { tag: '@map' }, async ({ page }) 
 
 	await page.keyboard.press('Escape');
 	await expect(dialog).toBeHidden();
-	expect(await page.evaluate(() => document.body.style.overflow)).toBe('');
+	// Polled, because the `close` event fires a moment after the dialog is hidden
+	await expect.poll(() => page.evaluate(() => document.body.style.overflow)).toBe('');
 });
 
 test('says so when the browser has no WebGL2', async ({ page }) => {

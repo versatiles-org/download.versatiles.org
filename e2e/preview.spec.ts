@@ -4,7 +4,7 @@
  * The map specs are skipped where the browser has no WebGL2, see `area-map.spec.ts`.
  */
 import { buildContainer, serveContainer } from './container.js';
-import { BLANK_PNG, expect, expectInViewport, hasWebGL2, test } from './fixtures.js';
+import { BLANK_PNG, expect, expectInViewport, hasWebGL2, MAP_START_TIMEOUT, test } from './fixtures.js';
 import type { Locator, Page } from '@playwright/test';
 
 async function openPreview(page: Page, slug: string): Promise<Locator> {
@@ -40,8 +40,8 @@ test('loads the map and the file only after a click', { tag: '@map' }, async ({ 
 	expect(requested).toEqual([]);
 
 	const dialog = await openPreview(page, 'hillshade-raster');
-	await expect(dialog.locator('canvas')).toBeVisible();
-	await expect(dialog.getByRole('status')).toHaveCount(0);
+	await expect(dialog.locator('canvas')).toBeVisible({ timeout: MAP_START_TIMEOUT });
+	await expect(dialog.getByRole('status')).toHaveCount(0, { timeout: MAP_START_TIMEOUT });
 	await expect(dialog.getByRole('alert')).toHaveCount(0);
 	await expectInViewport(page, dialog);
 

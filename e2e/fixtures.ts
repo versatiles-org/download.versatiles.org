@@ -25,6 +25,13 @@ export const FIXTURE_ZOOM_CEILING = 6;
 /** The component's fallback ceiling, used before an index is known (`ConvertHelper.svelte`). */
 export const DEFAULT_MAX_ZOOM = 14;
 
+/**
+ * How long the first map of a test may take to start. Firefox has missed the
+ * default 5 seconds before, probably on a busy machine. A map that is still not
+ * there after this time hangs, which is a bug and not a slow start.
+ */
+export const MAP_START_TIMEOUT = 20_000;
+
 /** A 1x1 transparent PNG, for the favicons. */
 export const BLANK_PNG = Buffer.from(
 	'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',

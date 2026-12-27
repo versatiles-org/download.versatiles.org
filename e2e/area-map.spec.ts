@@ -10,7 +10,16 @@
  * tile — the assertions are about the toolbar, the chosen bounds, and the
  * command they produce.
  */
-import { test, expect, openDialog, commandText, option, waitForSizeIndex, hasWebGL2 } from './fixtures.js';
+import {
+	test,
+	expect,
+	openDialog,
+	commandText,
+	option,
+	waitForSizeIndex,
+	hasWebGL2,
+	MAP_START_TIMEOUT,
+} from './fixtures.js';
 import type { Locator } from '@playwright/test';
 
 const FILE = 'osm-vector.versatiles';
@@ -44,7 +53,7 @@ test.describe('map loading', () => {
 		await expect(dialog.locator('.bbox-map')).toHaveCount(0);
 
 		await option(dialog, 'area', 'bbox').click();
-		await expect(dialog.locator('.bbox-map canvas')).toBeVisible();
+		await expect(dialog.locator('.bbox-map canvas')).toBeVisible({ timeout: MAP_START_TIMEOUT });
 
 		expect(chunks.length, 'choosing an area should have fetched the map chunk').toBeGreaterThan(eager);
 	});
